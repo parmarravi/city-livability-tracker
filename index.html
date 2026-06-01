@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>City Livability Simulator</title>
+  <meta name="description" content="Compare and tweak urban metrics, simulate interconnected domino effects, and calculate livability scores against global index benchmarks.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="container">
+    
+    <!-- Header Card -->
+    <header class="card header-card">
+      <div class="header-top">
+        <div class="header-title">
+          <h1 id="main-heading">City Livability Simulator</h1>
+          <p>Compare Mumbai's baseline against the world's top cities, or tweak parameters to build your own custom scenario.</p>
+        </div>
+        
+        <!-- Domino Effect Engine Toggle -->
+        <div class="domino-container" id="domino-toggle-wrapper">
+          <div class="domino-info">
+            <span class="domino-label">
+              <i data-lucide="link"></i> Domino Effect Engine
+            </span>
+            <span class="domino-sub">Interconnected metrics mapping</span>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="domino-toggle" checked>
+            <span class="slider-round"></span>
+          </label>
+        </div>
+      </div>
+      
+      <!-- City Presets Bar -->
+      <nav class="presets-bar" aria-label="City presets selection">
+        <span class="presets-label">
+          <i data-lucide="globe"></i> Load City:
+        </span>
+        <div id="presets-buttons-container" style="display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center;">
+          <!-- Buttons dynamically rendered by app.js -->
+        </div>
+        <span id="custom-badge-container"></span>
+      </nav>
+    </header>
+
+    <!-- Main Dashboard Grid -->
+    <main class="dashboard-grid">
+      
+      <!-- Sliders Panel -->
+      <section class="card parameters-card" aria-labelledby="sliders-heading">
+        <div class="card-title-container">
+          <h2 class="card-title" id="sliders-heading">
+            <i data-lucide="activity"></i> Urban Parameters
+          </h2>
+        </div>
+        
+        <div class="sliders-grid" id="sliders-container">
+          <!-- Sliders dynamically rendered by app.js -->
+        </div>
+      </section>
+
+      <!-- Results Side Panel -->
+      <div class="sidebar-container" style="display: flex; flex-direction: column; gap: 1.5rem;">
+        
+        <!-- Score Card -->
+        <section class="card score-card" aria-labelledby="score-heading">
+          <h2 class="score-title" id="score-heading">Livability Index Score</h2>
+          
+          <div class="score-gauge-container">
+            <svg class="score-gauge-svg" viewBox="0 0 100 100" aria-hidden="true">
+              <circle class="score-gauge-bg" cx="50" cy="50" r="45"></circle>
+              <circle class="score-gauge-fill" id="score-fill" cx="50" cy="50" r="45" stroke-dasharray="0 283"></circle>
+            </svg>
+            <div class="score-text-overlay">
+              <span class="score-number" id="score-display">0</span>
+              <span class="score-total">/ 100</span>
+            </div>
+          </div>
+          
+          <div class="score-badge" id="score-badge">Loading...</div>
+        </section>
+
+        <!-- What Needs Fixing (Action Items) -->
+        <section class="card alerts-card" aria-labelledby="alerts-heading">
+          <h2 class="alerts-header" id="alerts-heading">
+            <i data-lucide="alert-triangle"></i> What Needs Fixing
+          </h2>
+          
+          <ul class="alerts-list" id="alerts-list">
+            <!-- Dynamic alerts loaded by app.js -->
+          </ul>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- Radar Chart Section -->
+    <section class="card radar-card" aria-labelledby="radar-heading">
+      <h2 class="radar-header" id="radar-heading">Global Metric Comparison (Radar)</h2>
+      
+      <div class="radar-chart-container">
+        <!-- Custom SVG Radar Chart rendered here by app.js -->
+        <svg id="radar-svg" class="radar-svg" viewBox="-50 -50 500 400" aria-hidden="true">
+          <!-- Graph contents injected dynamically -->
+        </svg>
+      </div>
+      
+      <ul class="radar-legend" aria-label="Radar chart legend">
+        <li class="legend-item">
+          <span class="legend-color-box current"></span> Current Scenario
+        </li>
+        <li class="legend-item">
+          <span class="legend-color-box mumbai"></span> Mumbai
+        </li>
+        <li class="legend-item">
+          <span class="legend-color-box vienna"></span> Vienna
+        </li>
+      </ul>
+    </section>
+
+    <!-- Data Sources Table Section -->
+    <section class="card data-sources-card" aria-labelledby="sources-heading">
+      <div class="sources-header-container">
+        <h2 class="card-title" id="sources-heading">
+          <i data-lucide="database"></i> Data Sources & Citations
+        </h2>
+        <span class="sources-badge" id="sources-active-preset">Viewing sources for: Loading...</span>
+      </div>
+      
+      <div class="table-wrapper">
+        <table class="sources-table">
+          <thead>
+            <tr>
+              <th scope="col">Urban Parameter Category</th>
+              <th scope="col">Primary Authority / Source</th>
+              <th scope="col">Report Year</th>
+            </tr>
+          </thead>
+          <tbody id="sources-table-body">
+            <!-- Dynamically populated by app.js -->
+          </tbody>
+        </table>
+      </div>
+      <div id="sources-custom-warning" class="custom-source-warning"></div>
+    </section>
+
+    <!-- Methodology Section -->
+    <section class="card methodology-card" aria-labelledby="methodology-heading">
+      <h2 class="card-title" id="methodology-heading">
+        <i data-lucide="calculator"></i> Methodology: How is the Livability Score Calculated?
+      </h2>
+      
+      <div class="methodology-grid">
+        <!-- Math Formula Column -->
+        <div class="methodology-section">
+          <h3 class="methodology-title">
+            <i data-lucide="info"></i> The Mathematical Formula
+          </h3>
+          <p class="methodology-text">
+            Because cities are measured using diverse units, we use a statistical technique called <strong>Min-Max Normalization</strong>. This converts every metric into a standardized score between 0 and 100.
+          </p>
+          
+          <div class="formula-box">
+            <div class="formula-label">For "Higher is Better" metrics:</div>
+            <div class="formula-code spacing">Score = [ (Value - Min) ÷ (Max - Min) ] × 100</div>
+            <div class="formula-label">For "Lower is Better" metrics:</div>
+            <div class="formula-code">Score = 100 - [ (Value - Min) ÷ (Max - Min) ] × 100</div>
+          </div>
+        </div>
+
+        <!-- Global Standards Column -->
+        <div class="methodology-section">
+          <h3 class="methodology-title">
+            <i data-lucide="book-open"></i> Global Rating Standards
+          </h3>
+          <p class="methodology-text">
+            The methodology and parameter weights are modeled after the world's most trusted urban assessment frameworks:
+          </p>
+          
+          <ul class="standards-list">
+            <li class="standards-item">
+              <span class="bullet-dot" aria-hidden="true"></span>
+              <span class="standards-desc"><strong>Economist Intelligence Unit (EIU) Global Liveability Index</strong></span>
+            </li>
+            <li class="standards-item">
+              <span class="bullet-dot" aria-hidden="true"></span>
+              <span class="standards-desc"><strong>Mercer Quality of Living Survey</strong></span>
+            </li>
+            <li class="standards-item">
+              <span class="bullet-dot" aria-hidden="true"></span>
+              <span class="standards-desc"><strong>UN Sustainable Development Goal 11 (SDG 11)</strong></span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Lucide Script for Dynamic Icon Injection -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="app.js"></script>
+</body>
+</html>
